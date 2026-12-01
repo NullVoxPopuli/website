@@ -22,6 +22,24 @@ test("posts and pages are pre-rendered with their body", () => {
   assert.match(read("page/links/index.html"), /class="prose"[\s\S]*BlueSky/);
 });
 
+test("pages that opt in get a table of contents that links to their headings", () => {
+  const html = read("page/sites/index.html");
+  const toc = html.match(/<nav class="toc"[\s\S]*?<\/nav>/)?.[0];
+
+  assert.ok(toc, "page/sites has a .toc nav");
+
+  const hrefs = [...toc.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
+
+  assert.ok(hrefs.includes("fun--learning"));
+  assert.ok(hrefs.includes("ember-primitives"));
+
+  for (const id of hrefs) {
+    assert.match(html, new RegExp(`id="${id}"`), id);
+  }
+
+  assert.doesNotMatch(read("page/links/index.html"), /class="toc"/);
+});
+
 test("pre-rendered posts have a title and meta tags", () => {
   const html = read("2024-04-24-signals/index.html");
 

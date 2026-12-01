@@ -14,12 +14,32 @@
     --psi: light-dark(#7451ac, #b08dff);
     --flesh: light-dark(#814f62, #d0a39c);
     --measure: 44rem;
+    --rule: linear-gradient(90deg, transparent, var(--psi) 20%, transparent);
+    /* A tendril: tapered at both ends with a slight wave, stretched to any width */
+    --rule-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4.5C40 3.6 80 1.2 140 2.2S260 4.4 320 3.4S390 3.9 400 4C390 4.3 330 4.8 260 5.4S160 7.4 100 6.2S30 5 0 4.5Z'/%3E%3C/svg%3E");
+  }
+
+  /* The gradient is clipped to --rule-shape, because a border can only be a straight band */
+  .site-header::after,
+  .prose h2::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 6px;
+    background: var(--rule);
+    mask: var(--rule-shape) center / 100% 100% no-repeat;
   }
 
   *,
   *::before,
   *::after {
     box-sizing: border-box;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -124,9 +144,12 @@
     justify-content: space-between;
     gap: 0.25rem 1.5rem;
     padding-bottom: 0.75rem;
+    position: relative;
     margin-bottom: 2rem;
-    border-bottom: 2px solid;
-    border-image: linear-gradient(90deg, var(--psi), var(--flesh) 45%, transparent) 1;
+  }
+
+  .site-header::after {
+    bottom: -3px;
   }
 
   .site-header nav {
@@ -292,6 +315,16 @@
     color: var(--muted);
   }
 
+  .prose h2 {
+    margin-block-start: 2.5rem;
+    padding-block-start: 1.25rem;
+    position: relative;
+  }
+
+  .prose h2::before {
+    top: -3px;
+  }
+
   .prose li::marker {
     color: var(--psi);
   }
@@ -363,6 +396,102 @@
     }
   }
 
+  .toc {
+    margin-block-end: 2rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .toc ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--psi);
+  }
+
+  /* Without the room for a sidebar, the sections alone are enough to jump around */
+  .toc > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .toc > ul > li > a {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem 0.3rem;
+    background: var(--surface);
+  }
+
+  .toc li::marker {
+    content: none;
+  }
+
+  .toc ul ul {
+    display: none;
+  }
+
+  /* The body is centered, so the gutter on the right must fit the nav: (100vw - measure) / 2 */
+  @media (width >= 80rem) {
+    .prose:has(> .toc) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 0;
+    }
+
+    .prose > .toc + div {
+      grid-area: 1 / 1;
+    }
+
+    .toc {
+      grid-area: 1 / 2;
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+      width: 14rem;
+      max-height: calc(100dvh - 3rem);
+      margin: 0 0 0 3rem;
+      padding-inline-start: 1rem;
+      overflow-y: auto;
+      border-inline-start: 2px solid var(--line);
+    }
+
+    .toc > ul {
+      display: block;
+    }
+
+    .toc > ul > li {
+      margin-block-end: 0.6rem;
+    }
+
+    .toc > ul > li > a {
+      display: inline;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .toc ul ul {
+      display: block;
+      margin-block-start: 0.25rem;
+      padding-inline-start: 0.75rem;
+    }
+
+    .toc ul ul li {
+      margin-block: 0.15rem;
+    }
+  }
+
   .heading-link {
     margin-inline-start: 0.4rem;
     color: var(--muted);
@@ -399,7 +528,7 @@
       margin-left: 0;
     }
 
-    .prose :is(ul, ol) {
+    .prose :is(ul, ol):not(.toc ul) {
       padding-inline-start: 1.25rem;
     }
 
