@@ -39,6 +39,10 @@ A vibe-coded react-to-ember port of someone else's game. [code here](https://git
 
 ## Browser Tools
 
+### [Mouse / Pointer Smoothness](https://nullvoxpopuli.github.io/cursor-smoothness-test/)
+
+Visually see how out of (or in) sync your cursor is from your monitor's refresh rate. 
+
 ### [majors](https://majors.nullvoxpopuli.com)
 
 Graphs dependency usage grouped by major release, revealing adoption and ecosystem health surrounding any particular dependency.
