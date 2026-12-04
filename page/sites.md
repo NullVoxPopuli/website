@@ -39,6 +39,10 @@ A vibe-coded react-to-ember port of someone else's game. [code here](https://git
 
 ## Browser Tools
 
+### [Audio Latency Tester](https://nullvoxpopuli.github.io/latency-tester/)
+
+Find the delay between when a sound plays and when you hear it, for example in Bluetooth headphones or a VR headset.
+
 ### [Mouse / Pointer Smoothness](https://nullvoxpopuli.github.io/cursor-smoothness-test/)
 
 Visually see how out of (or in) sync your cursor is from your monitor's refresh rate. 
