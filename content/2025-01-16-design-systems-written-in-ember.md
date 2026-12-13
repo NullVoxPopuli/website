@@ -102,6 +102,30 @@ Lastly, there is the "Needs Work" category, which is to concisely say that the d
 
     Helios is a design system by [Hashicorp](https://www.hashicorp.com/), so it is well funded and maintained, as well as made with influence from accessibility experts.
 
+- [WovenUI](https://github.com/WovenUI/ember) » [Docs](https://wovenui.com/ember/) | [npm](https://www.npmjs.com/package/@wovenui/ember)
+
+    ![screenshot of WovenUI Ember](/images/design-systems/wovenui-ember.png)
+    
+    ```bash
+    npm add -D @wovenui/ember sass-embedded @wovenui/core
+    ```
+
+    WovenUI is a CSS Framework with framework-implementations for the components that benefit from higher level abstraction or that need state / behavior implementations. It is by [Aamir](https://github.com/aamir-aala), and has light/dark mode as well as featured right-to-left support.
+
+- [nvp.ui](https://github.com/nullvoxpopuli/nvp.ui) » [Docs](https://ui.nullvoxpopuli.com) | [npm](https://www.npmjs.com/package/nvp.ui)
+
+
+    <video width="100%" controls autoplay>
+        <source src="/images/design-systems/nvp.ui.mp4" type="video/mp4">
+    </video>
+
+    ```bash
+    npm add -D nvp.ui 
+    ```
+
+    This is my own design system and component library that I use on my [projects](/page/sites). When ever I start a new project, this library gets a ton of refinement, new components, etc. In the demo here, the video ends at showing a hyprland / COSMIC DE inspired UI.
+
+
 ## Needs Work 
 
 These are also "V1 Addons" -- which are node programs that your app runs during your app's build, and the node programs happen to emit browser JavaScript.
