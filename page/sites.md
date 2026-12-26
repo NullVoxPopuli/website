@@ -21,6 +21,13 @@ Here is a list of docs, sites, and apps that I work on.
 
 Set loop markers on a video and change the playback speed for learning choreography
 
+### [web synth](https://synth.music.nullvoxpopuli.com)
+
+A web-synthesizer for playing around with sound synthesis -- support linking to a local [Serum 2](https://xferrecords.com/products/serum-2) set of folders / assets as well as importing/exporting serum2 presets (I did this so I can play with serum stuff on linux, and then bring it to my windows/ableton setup later)
+
+### [music practice](https://practice.music.nullvoxpopuli.com)
+
+A few practicing tools for working on music fundamentals, and fingering mechanics for playing keyboard
 
 ### Games...?
 
@@ -73,6 +80,10 @@ REPL / playground for writing demos, docs, reproductions all with Ember/Glimmer.
 
 Interactive tutorial, built on [limber](https://limber.glimdown.com), for teaching programming patterns, concepts, reactivity, and techniques for everything someone could do within a file in Ember/Glimmer.
 
+### [errors-in-ember](https://errors-in-ember.vercel.app/)
+
+An index of every error and how to fix it (as it relates to ember, or libraries / tools ember projects use (outside of things like eslint, prettier, vite, etc))
+
 ### [ember-inspector](https://ember-inspector.nullvoxpopuli.com/)
 
 Status of the latest release of ember-inspector.
@@ -95,9 +106,9 @@ API Reference for [ember-resources](https://github.com/NullVoxPopuli/ember-resou
 
 Collection of utilities for helping applications be more reactive.
 
-### [@universal-ember/preem](https://preem-docs-app.vercel.app)
+### [nvp.ui](https://ui.nullvoxpopuli.com/)
 
-Eventual home of the design system I'm making.
+The design system I'm making
 
 ### [Kolay](https://github.com/universal-ember/kolay)
 
